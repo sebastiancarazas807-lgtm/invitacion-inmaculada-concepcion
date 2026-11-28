@@ -43,7 +43,7 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{background:var(--noche)}
+html{background:var(--noche);overflow-x:hidden;overflow-x:clip;max-width:100%}
 body{
   background:radial-gradient(120% 70% at 50% 0%, var(--noche-2) 0%, var(--noche) 60%) fixed, var(--noche);
   color:var(--tinta);
@@ -54,15 +54,15 @@ body{
   padding-left:max(16px, env(safe-area-inset-left, 0px));
   padding-right:max(16px, env(safe-area-inset-right, 0px));
   padding-block:28px 96px;
-  overflow-x:hidden;
+  overflow-x:hidden;overflow-x:clip;max-width:100%;
 }
-.cielo{position:fixed;inset:0;pointer-events:none;z-index:0}
+.cielo{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .cielo i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;opacity:.6;animation:titila 4s ease-in-out infinite}
 @keyframes titila{50%{opacity:.15}}
 
 /* ---------- Tarjeta ---------- */
 .tarjeta{
-  position:relative;z-index:1;
+  position:relative;z-index:1;overflow:hidden;
   max-width:460px;margin:0 auto;
   background:linear-gradient(180deg,var(--marfil) 0%,var(--marfil-2) 100%);
   border-radius:6px;
@@ -208,7 +208,7 @@ body.revelado .arco::after{content:"";position:absolute;inset:-20%;border-radius
   text-align:center;
 }
 #sobre.fuera{opacity:0;visibility:hidden}
-#sobre .arriba{font-family:var(--f-script);font-size:40px;line-height:1.1;color:var(--oro-claro)}
+#sobre .arriba{font-family:var(--f-script);font-size:clamp(30px,9.5vw,40px);line-height:1.1;color:var(--oro-claro)}
 #sobre .abajo{font-family:var(--f-display);font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cielo)}
 .abrir{all:unset;cursor:pointer;display:block;border-radius:8px}
 .envelope{position:relative;width:min(82vw,340px);aspect-ratio:4/3;perspective:1000px}
