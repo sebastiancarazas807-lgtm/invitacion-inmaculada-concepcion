@@ -35,8 +35,9 @@
   --marfil-2:#f3ead2;
   --oro:#c9982f;
   --oro-claro:#f3d98a;
-  --tinta:#1b2747;
-  --tinta-suave:#4a5675;
+  --tinta:#121a33;
+  --tinta-suave:#2b3654;
+  --oro-texto:#8a5f0c;
   --f-display:"Cinzel","Trajan Pro",Georgia,serif;
   --f-script:"Great Vibes","Snell Roundhand","Segoe Script",cursive;
   --f-body:"Cormorant Garamond",Garamond,"Times New Roman",serif;
@@ -82,8 +83,8 @@ body{
 .esquina.tl{top:4px;left:4px}.esquina.tr{top:4px;right:4px;transform:scaleX(-1)}
 .esquina.bl{bottom:4px;left:4px;transform:scaleY(-1)}.esquina.br{bottom:4px;right:4px;transform:scale(-1,-1)}
 
-.saludo{font-family:var(--f-display);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--manto);line-height:1.7}
-.saludo b{color:var(--oro);font-weight:700}
+.saludo{font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--manto);line-height:1.7}
+.saludo b{color:var(--oro-texto);font-weight:700}
 
 .icono{position:relative;width:min(100%,320px);aspect-ratio:3/4;margin:18px auto 6px;max-width:100%}
 .resplandor{position:absolute;inset:-14%;border-radius:50%;
@@ -106,14 +107,14 @@ body{
 @keyframes chispa{50%{opacity:1;transform:scale(1.8)}}
 
 .titulo{display:flex;flex-direction:column;gap:2px}
-.titulo .script{font-family:var(--f-script);font-size:46px;line-height:1;color:var(--oro);text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.titulo .script{font-family:var(--f-script);font-size:48px;line-height:1;color:var(--oro-texto);text-shadow:0 1px 0 rgba(255,255,255,.6)}
 .titulo h1{margin:4px 0 0;font-family:var(--f-display);font-weight:700;font-size:clamp(24px,7vw,32px);line-height:1.15;color:var(--manto);letter-spacing:.04em;text-wrap:balance}
-.titulo .anio{font-family:var(--f-display);font-size:14px;letter-spacing:.5em;color:var(--tinta-suave);margin-top:6px;padding-left:.5em}
+.titulo .anio{font-family:var(--f-display);font-weight:700;font-size:14px;letter-spacing:.5em;color:var(--tinta-suave);margin-top:6px;padding-left:.5em}
 
-.lema{font-style:italic;font-size:20px;color:var(--tinta-suave);max-width:34ch;margin:0}
+.lema{font-style:italic;font-weight:600;font-size:20px;color:var(--tinta-suave);max-width:34ch;margin:0}
 .lema::before,.lema::after{content:"";display:block;width:60px;height:1px;margin:10px auto;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
 
-.texto{margin:0;max-width:36ch;font-size:20px;color:var(--tinta)}
+.texto{margin:0;max-width:36ch;font-size:20px;font-weight:600;color:var(--tinta)}
 .texto strong{font-weight:700;color:var(--manto)}
 
 .ph{
@@ -123,11 +124,11 @@ body{
   font-style:normal;white-space:normal;
 }
 
-.etiqueta{font-family:var(--f-display);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--oro);margin:0 0 10px}
+.etiqueta{font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--oro-texto);margin:0 0 10px}
 
 /* Fecha grande */
 .fecha{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;width:100%;max-width:320px}
-.fecha .lado{font-family:var(--f-display);font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-suave);border-block:1px solid var(--oro);padding:8px 0}
+.fecha .lado{font-family:var(--f-display);font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-suave);border-block:1px solid var(--oro);padding:8px 0}
 .fecha .dia{font-family:var(--f-display);font-weight:700;font-size:58px;line-height:1;color:var(--manto)}
 
 /* Cuenta regresiva */
@@ -146,10 +147,12 @@ body{
 .jornada ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .jornada li{display:grid;grid-template-columns:72px 1fr;gap:12px;align-items:baseline;padding-bottom:10px;border-bottom:1px dotted rgba(201,152,47,.55)}
 .jornada li:last-child{border-bottom:0;padding-bottom:0}
-.hora{font-family:var(--f-display);font-size:13px;color:var(--oro);text-align:right;font-variant-numeric:tabular-nums}
-.acto{font-size:19px;line-height:1.35;min-width:0}
+.hora{font-family:var(--f-display);font-weight:700;font-size:13px;color:var(--oro-texto);text-align:right;font-variant-numeric:tabular-nums}
+.acto{font-size:19px;font-weight:600;line-height:1.35;min-width:0}
 .acto b{font-weight:700;color:var(--tinta)}
-.acto em{display:block;font-size:16.5px;color:var(--tinta-suave)}
+.acto em{display:block;font-size:17px;font-weight:600;color:var(--tinta-suave)}
+.acto .ref{display:block;margin-top:4px;font-size:16px;font-weight:600;color:var(--oro-texto)}
+.acto .ref::before{content:"📍 ";}
 
 .lugares{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
 .lugar{border:1px solid rgba(201,152,47,.6);border-radius:4px;padding:12px 10px;min-width:0}
@@ -160,9 +163,9 @@ body{
 @media (max-width:380px){.lugares{grid-template-columns:1fr}}
 
 .firma{display:flex;flex-direction:column;gap:4px}
-.firma .gracias{font-style:italic;font-size:19px;color:var(--tinta-suave);margin:0}
-.firma .script{font-family:var(--f-script);font-size:40px;line-height:1.1;color:var(--oro)}
-.firma .nombres{font-family:var(--f-display);font-size:15px;letter-spacing:.06em;color:var(--manto)}
+.firma .gracias{font-style:italic;font-weight:600;font-size:19px;color:var(--tinta-suave);margin:0}
+.firma .script{font-family:var(--f-script);font-size:42px;line-height:1.1;color:var(--oro-texto)}
+.firma .nombres{font-family:var(--f-display);font-weight:700;font-size:15px;letter-spacing:.06em;color:var(--manto)}
 
 .pie{position:relative;z-index:1;text-align:center;margin:22px auto 0;max-width:460px;color:var(--oro-claro);font-family:var(--f-display);font-size:11px;letter-spacing:.24em;text-transform:uppercase;opacity:.85}
 
@@ -322,32 +325,17 @@ body.revelado .arco::after{content:"";position:absolute;inset:-20%;border-radius
       <div class="jornada">
         <h3>Velada · Lunes 7 de diciembre</h3>
         <ol>
-          <li><span class="hora">7:00 pm</span><span class="acto"><b>Velada en honor a la Virgen</b><em>Desde las 7:00 pm en Apv. Mosocwasi C-1, Alto Qosqo</em></span></li>
+          <li><span class="hora">7:00 pm</span><span class="acto"><b>Velada en honor a la Virgen</b><em>Apv. Mosocwasi C-1, Alto Qosqo</em><span class="ref">Paradero 4 Suyos, casa de Fortunata Cusi Sánchez</span></span></li>
         </ol>
       </div>
       <div class="jornada">
         <h3>Día central · Martes 8 de diciembre</h3>
         <ol>
           <li><span class="hora">11:00 am</span><span class="acto"><b>Procesión</b><em>Partimos desde la plaza de San Sebastián</em></span></li>
-          <li><span class="hora">12:00 pm</span><span class="acto"><b>Misa central</b><em>Calle Mariscal Castilla N° 200</em></span></li>
+          <li><span class="hora">12:00 pm</span><span class="acto"><b>Misa central</b><em>Calle Mariscal Castilla N° 200</em><span class="ref">A media cuadra de la plaza San Sebastián. El mismo local del año pasado</span></span></li>
         </ol>
       </div>
     </section>
-
-    <div class="lugares">
-      <div class="lugar">
-        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3a7 7 0 0 1 7 7c0 5-7 13-7 13S6 15 6 10a7 7 0 0 1 7-7z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="13" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-        <h4>Velada · 7 dic</h4>
-        <p>Apv. Mosocwasi C-1, Alto Qosqo</p>
-        <p class="ref">Paradero 4 Suyos, casa de Fortunata Cusi Sánchez</p>
-      </div>
-      <div class="lugar">
-        <svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 2v5M10.5 4.5h5M5 24V13l8-6 8 6v11M10 24v-6a3 3 0 0 1 6 0v6M3 24h20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
-        <h4>Día central · 8 dic</h4>
-        <p>Calle Mariscal Castilla N° 200</p>
-        <p class="ref">A media cuadra de la plaza San Sebastián. El mismo local del año pasado</p>
-      </div>
-    </div>
 
     <div class="firma">
       <p class="gracias">Su presencia será nuestra mayor alegría.</p>
